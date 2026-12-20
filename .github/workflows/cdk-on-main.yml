@@ -12,6 +12,8 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # github-hello-api-deploy-dev trusts only the dev environment on main.
+    environment: dev
 
     steps:
     - name: Checkout code
@@ -34,9 +36,9 @@ jobs:
 #        npm install -g aws-cdk
 
     - name: Configure AWS Credentials
-      uses: aws-actions/configure-aws-credentials@main # Or a specific version
+      uses: aws-actions/configure-aws-credentials@v6
       with:
-        role-to-assume: arn:aws:iam::${{secrets.AWS_ACCOUNT}}:role/${{ secrets.AWS_ROLE }}
+        role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT }}:role/github-hello-api-deploy-dev
         aws-region: eu-west-1
 
     - name: CDK Synth
